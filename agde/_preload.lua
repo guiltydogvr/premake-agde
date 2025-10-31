@@ -63,6 +63,13 @@
 	}
 
 	api.register {
+		name = "androidextragradleargs",
+		scope = "config",
+		kind = "string",
+		tokens = true,
+	}
+
+	api.register {
 		name = "androidenablepackaging",
 		scope = "config",
 		kind = "boolean",

@@ -13,7 +13,6 @@ if not p.modules.agde then
 	if _ACTION < "vs2015" then
 		configuration { "AGDE" }
 			system "agde"
-	--		toolset "gcc"
 	end
 
 	-- TODO: configure Android debug environment...
@@ -22,7 +21,6 @@ if not p.modules.agde then
 	include("vsagde_vcxproj_user.lua")
 	include("vsagde_sln2005.lua")
 	include("vsagde_vstudio.lua")
---	include("vsandroid_androidproj.lua")
 end
 
 return p.modules.agde

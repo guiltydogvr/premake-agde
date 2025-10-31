@@ -100,6 +100,7 @@
 			elements = table.join(elements, {
 				agde.androidMinSdkVersion,
 				agde.androidNdkVersion,
+--				agde.androidExtraGradleArgs,
 --				android.androidStlType,
 			})
 
@@ -123,6 +124,13 @@
 			vc2010.element("AndroidNdkVersion", nil, "" .. cfg.androidndkversion)
 		end
 	end
+
+	function agde.androidExtraGradleArgs(cfg)
+		if cfg.androidextragradleargs ~= nil then
+			vc2010.element("AndroidExtraGradleArgs", nil, "" .. cfg.androidextragradleargs)
+		end
+	end
+
 --	function android.androidStlType(cfg)
 --		if cfg.stl ~= nil then
 --			local stlType = {
@@ -179,11 +187,13 @@
   			else
   				shouldPack = "false"
   			end	
+  			local extraArgs = cfg.androidextragradleargs
   	--		p.w('<AndroidEnablePackaging>%s</AndroidEnablePackaging>', "true")
 			vc2010.element("AndroidEnablePackaging", nil, shouldPack)
 			vc2010.element("AndroidGradleBuildDir", nil, "$(MSBuildProjectDirectory)\\AndroidPackaging")
 			vc2010.element("AndroidApplicationModule", nil, "app")
 			vc2010.element("AndroidGradleBuildType", nil, "$(Configuration)")
+			vc2010.element("AndroidExtraGradleArgs", nil, extraArgs)
   			p.pop('</PropertyGroup>')
   		end
   	end
