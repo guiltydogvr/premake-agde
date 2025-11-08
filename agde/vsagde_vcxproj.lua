@@ -351,13 +351,34 @@
 		end
 	end)
 
+--	p.override(vc2010, "warningLevel", function(oldfn, cfg)
+--		if _ACTION >= "vs2015" and cfg.system == p.AGDE and cfg.warnings and cfg.warnings ~= "Off" then
+--			vc2010.element("WarningLevel", nil, "EnableAllWarnings")
+--		elseif (_ACTION >= "vs2015" and cfg.system == p.AGDE and cfg.warnings) or not (_ACTION >= "vs2015" and cfg.system == p.AGDE) then
+--			oldfn(cfg)
+--		end
+--	end)
+-- Map Premake warnings → AGDE Clang "WarningLevel" values
+	local agdeWarnMap = {
+	    Off     = "-TurnOffAllWarnings",	--w
+	    Default = "Default",				-- (toolchain default)
+	    High    = "EnableWarnings",			--Wall
+	    Extra   = "EnableExtraWarnings",	--Wextra
+	    Everything = "EnableAllWarnings",	--Weverything
+	}
+
 	p.override(vc2010, "warningLevel", function(oldfn, cfg)
-		if _ACTION >= "vs2015" and cfg.system == p.AGDE and cfg.warnings and cfg.warnings ~= "Off" then
-			vc2010.element("WarningLevel", nil, "EnableAllWarnings")
-		elseif (_ACTION >= "vs2015" and cfg.system == p.AGDE and cfg.warnings) or not (_ACTION >= "vs2015" and cfg.system == p.AGDE) then
-			oldfn(cfg)
-		end
+	    if _ACTION >= "vs2015" and cfg.system == p.AGDE then
+	        local lvl = agdeWarnMap[(cfg.warnings or "Default")]
+	        if lvl then
+	            vc2010.element("WarningLevel", nil, lvl)
+	            return
+	        end
+	    end
+	    -- Non-AGDE or no match → let premake's default writer handle it (MSVC: /W3,/W4,/Wall)
+	    return oldfn(cfg)
 	end)
+
 
 	premake.override(vc2010, "clCompilePreprocessorDefinitions", function(oldfn, cfg, condition)
 		if cfg.system == p.AGDE then
