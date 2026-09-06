@@ -75,6 +75,13 @@
 		kind = "boolean",
 	}
 
+	api.register {
+		name = "androidadditionalgradleinputs",
+		scope = "config",
+		kind = "list:string",
+		tokens = true,
+	}
+
 	return function(cfg)
 		return (cfg.system == p.AGDE)
 	end

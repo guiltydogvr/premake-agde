@@ -194,6 +194,9 @@
 			vc2010.element("AndroidApplicationModule", nil, "app")
 			vc2010.element("AndroidGradleBuildType", nil, "$(Configuration)")
 			vc2010.element("AndroidExtraGradleArgs", nil, extraArgs)
+			if cfg.androidadditionalgradleinputs and #cfg.androidadditionalgradleinputs > 0 then
+				vc2010.element("AndroidAdditionalGradleInputs", nil, "%s", "$(AndroidAdditionalGradleInputs);" .. table.concat(cfg.androidadditionalgradleinputs, ";"))
+			end
   			p.pop('</PropertyGroup>')
   		end
   	end
