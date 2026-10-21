@@ -37,6 +37,25 @@
 --
 -- Extend global properties
 --
+	premake.override(vc2010, "keyword", function (base, prj)
+		local hasAgde = false
+		for cfg in project.eachconfig(prj) do
+			hasAgde = hasAgde or cfg.system == p.AGDE
+		end
+		if not hasAgde then
+			return base(prj)
+		end
+
+		-- AGDE requires RootNamespace for APK naming in every project layout.
+		-- Keep Premake's other metadata, but emit the namespace exactly once.
+		local output = p.capture(function () base(prj) end)
+		if output ~= "" then
+			output = (output .. p.eol()):gsub("[^\r\n]*<RootNamespace>.-</RootNamespace>\r?\n", "")
+			p.out(output)
+		end
+		vc2010.element("RootNamespace", nil, "%s", prj.namespace or prj.name)
+	end)
+
 	premake.override(vc2010.elements, "globals", function (oldfn, prj)
 		local elements = oldfn(prj)
 
