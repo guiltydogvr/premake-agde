@@ -20,39 +20,16 @@
 
 
 --
--- Generate a Visual Studio 201x C++ user file.
+-- Keep native debugger settings intact outside AGDE configurations.
 --
 
-	m.elements.user = function(cfg)
-		return {
-			m.debugSettings,
-		}
-	end
-
---
--- Output the opening <Project> tag.
---
-
-	function m.userProject()
-		local action = p.action.current()
-		p.push('<Project ToolsVersion="%s" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">',
-				action.vstudio.userToolsVersion or action.vstudio.toolsVersion)
-	end
-
-
-
-	m.elements.debugSettings = function(cfg)
-		return {
-			agde.androidLldbPostAttachCommands,
-		}
-	end
-
-	p.override(vc2010, "debugSettings", function(oldfn, cfg, condition)
+	p.override(vc2010.elements, "debugSettings", function(oldfn, cfg)
 		if cfg.system == p.AGDE then
-			p.callArray(m.elements.debugSettings, cfg)
-		else
-			oldfn(cfg, condition)
+			return {
+				agde.androidLldbPostAttachCommands,
+			}
 		end
+		return oldfn(cfg)
 	end)
 
 	function agde.androidLldbPostAttachCommands(cfg)

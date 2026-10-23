@@ -504,14 +504,6 @@
 		return oldfn(cfg, condition)
 	end)
 
-	premake.override(vc2010.elements, "user", function(oldfn, cfg)
-		if cfg.system == p.AGDE then
-			return {}
-		else
-			return oldfn(cfg)
-		end
-	end)
-
 --
 -- Add options unsupported by vs-android UI to <AdvancedOptions>.
 --
